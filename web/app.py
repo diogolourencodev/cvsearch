@@ -2,8 +2,10 @@ from flask import Flask, render_template, jsonify, request
 from services import search_cve, search_vuln
 from utils import is_valid_cve
 from flasgger import Swagger
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
 swagger = Swagger(app)
 
 @app.route('/')
@@ -40,3 +42,6 @@ def search(searchTerm):
         return search_cve(searchTerm)
     else:
         return search_vuln(searchTerm)
+
+if __name__ == "__main__":
+    app.run(debug=False)
